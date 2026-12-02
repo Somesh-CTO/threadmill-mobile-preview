@@ -135,6 +135,7 @@ def transform(html, path):
 
     # 4. Head additions: no search indexing, the mobile CSS, before/after switch.
     css_href = posixpath.relpath("assets/threadmill-mobile.css", posixpath.dirname(me))
+    js_href = posixpath.relpath("assets/threadmill-bb.js", posixpath.dirname(me))
     head_add = (
         '<meta name="robots" content="noindex,nofollow">\n'
         f'<link id="tm-mobile-css" rel="stylesheet" href="{css_href}">\n'
@@ -144,6 +145,7 @@ def transform(html, path):
         'document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");\n'
         'if(!a||a.origin!==location.origin)return;var u=new URL(a.href);\n'
         'u.searchParams.set("v","before");a.href=u.toString();},true);})();</script>\n'
+        f'<script src="{js_href}" defer></script>\n'
     )
     html = html.replace("</head>", head_add + "</head>", 1)
     return html
@@ -213,6 +215,8 @@ def main():
     os.makedirs(os.path.join(OUT, "assets"), exist_ok=True)
     shutil.copy(os.path.join(ROOT, "threadmill-mobile.css"),
                 os.path.join(OUT, "assets", "threadmill-mobile.css"))
+    shutil.copy(os.path.join(ROOT, "threadmill-bb.js"),
+                os.path.join(OUT, "assets", "threadmill-bb.js"))
 
     # Page list for the viewer.
     import json
