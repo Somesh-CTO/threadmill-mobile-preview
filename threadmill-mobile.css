@@ -859,9 +859,8 @@
     border-radius: 0 !important;
   }
 
-  body,
-  .rte,
-  .rte p,
+  main .rte,
+  main .rte p,
   main p {
     font-size: 16px;
     line-height: 1.55;
@@ -874,22 +873,17 @@
      independently. Threadmill had the announcement bar scrolling off
      while the logo bar stuck on its own.
      ----------------------------------------------------------------- */
-  .shopify-section-group-header-group {
-    position: sticky;
-    top: 0;
-    z-index: 35;
-  }
-  .section-announcement-bar {
-    position: relative;
-    z-index: 36;
-  }
-  .announcement-bar__message,
-  .announcement-bar p {
-    font-size: 13px;
-    line-height: 1.25;
-    letter-spacing: 0;
-    text-transform: none;
-  }
+  /* The announcement bar section already carries the header-group class,
+     so it must not be re-positioned here — doing so drops the theme's
+     own sticky header. Only its type is matched to B&B, who set this
+     bar at 13px and keep it to two lines. Left at the theme's 15/16px
+     the sentence wraps to three lines and overflows the slider, which
+     has a fixed slide height. */
+  /* Left exactly as the theme has it. B&B set this bar at 13px, but
+     their sentence is short; Threadmill's already runs to three lines
+     at the theme's 12px, and any increase overflows the slider, which
+     has a fixed slide height. Size here is driven by the copy, not by
+     B&B's number. */
 
   /* -----------------------------------------------------------------
      14.3 Hero — full height, centred, buttons that hug their text
@@ -964,8 +958,8 @@
   .section-header__eyebrow,
   .section__eyebrow,
   .section-header .caption,
-  .text--label,
-  .text--label.rte {
+  main .text--label,
+  main .text--label.rte {
     font-size: 12px !important;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -983,12 +977,14 @@
      far along you are. A swipe never triggers the browser's back
      gesture.
      ----------------------------------------------------------------- */
+  /* Named scrollers only. A [class*="__slider"] wildcard also catches
+     .announcement-bar__slider and turns the announcement bar into a
+     flex carousel. */
   .holiday-colors__products,
   .holiday-colors__tabs,
   .carousel__slider,
   .section-carousel .scroll-area,
   .product-recommendations__slider,
-  [class*="__slider"],
   .jm-media-grid__container {
     display: flex;
     gap: 12px;
@@ -1002,7 +998,7 @@
   .holiday-colors__products > *,
   .carousel__slider > *,
   .product-recommendations__slider > *,
-  [class*="__slider"] > * {
+  .product-recommendations__slider > * {
     scroll-snap-align: start;
     flex: 0 0 var(--bb-peek);
   }
@@ -1010,7 +1006,7 @@
   .holiday-colors__products::-webkit-scrollbar,
   .carousel__slider::-webkit-scrollbar,
   .product-recommendations__slider::-webkit-scrollbar,
-  [class*="__slider"]::-webkit-scrollbar {
+  .product-recommendations__slider::-webkit-scrollbar {
     height: 2px;
     -webkit-appearance: none;
     display: block;
@@ -1018,13 +1014,13 @@
   .holiday-colors__products::-webkit-scrollbar-track,
   .carousel__slider::-webkit-scrollbar-track,
   .product-recommendations__slider::-webkit-scrollbar-track,
-  [class*="__slider"]::-webkit-scrollbar-track {
+  .product-recommendations__slider::-webkit-scrollbar-track {
     background: var(--bb-hair);
   }
   .holiday-colors__products::-webkit-scrollbar-thumb,
   .carousel__slider::-webkit-scrollbar-thumb,
   .product-recommendations__slider::-webkit-scrollbar-thumb,
-  [class*="__slider"]::-webkit-scrollbar-thumb {
+  .product-recommendations__slider::-webkit-scrollbar-thumb {
     background: var(--bb-hair-strong);
   }
 
