@@ -85,10 +85,9 @@
 
   /* On a phone: no fake phone, just the site full-screen under a slim bar */
   @media (max-width: 749px) {
-    header { padding: 10px 12px; gap: 8px; }
-    .brand span, #sideBtn, footer { display: none; }
-    .brand b { font-size: 18px; }
-    select { max-width: 46vw; height: 34px; }
+    header { padding: 8px 10px; gap: 8px; flex-wrap: nowrap; }
+    .brand, #sideBtn, footer { display: none; }
+    select { flex: 1; min-width: 0; max-width: none; height: 34px; }
     .seg button { height: 34px; padding: 0 10px; }
     main { padding: 0; gap: 0; }
     figure { flex: 1; height: 100%; gap: 0; }
