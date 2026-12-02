@@ -1,0 +1,810 @@
+/* =====================================================================
+   THREADMILL HOME LINEN — MOBILE FIXES
+   File: assets/threadmill-mobile.css          Theme: Release 1.1.0
+   ---------------------------------------------------------------------
+   Everything in this file only applies to screens 749px wide or less
+   (phones). Desktop and tablet are NOT affected.
+
+   HOW TO EDIT
+   1. Most changes: edit the numbers in "YOUR SETTINGS" just below.
+   2. To switch a fix off: wrap that numbered block in  /*  ...  * /
+      (or delete it). Each block is independent.
+   3. Save, then check on your phone (or Chrome DevTools > phone icon).
+   ===================================================================== */
+
+/* Optional web font so headings look the same on Android as on iPhone.
+   iPhones keep their built-in serif; Android/Windows get "Newsreader".
+   Delete this line if you pick a Shopify font in Theme settings instead. */
+@import url("https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap");
+
+@media screen and (max-width: 749px) {
+
+  /* =================================================================
+     YOUR SETTINGS — change these numbers to adjust the whole mobile site
+     ================================================================= */
+  :root {
+    /* Space between the screen edge and content (theme default was 36px) */
+    --tm-side-padding: 20px;
+
+    /* Space between sections (the white gaps between blocks).
+       Each section's own "padding" setting in the Shopify editor is
+       multiplied by this. Theme default 1.1rem; 0.5rem ≈ half the gap.
+       Bigger number = more space, smaller = tighter. */
+    --tm-section-spacing: 0.5rem;
+
+    /* Page background on phones. The theme mixed white sections with one
+       cream band; one warm off-white makes the page feel like one piece.
+       Use "255, 255, 255" for plain white. (Red, Green, Blue numbers.) */
+    --tm-page-bg: 248, 246, 241;
+
+    /* Section titles: colour, size and alignment, the same everywhere.
+       Colour is your brand dark brown (footer/announcement bar).
+       Theme default colour was 91, 86, 86 (grey).                     */
+    --tm-heading-color: 64, 33, 18;
+    --tm-section-title-size: 26px;
+    --tm-section-title-align: center;   /* center or left            */
+
+    /* Text */
+    --tm-body-size: 15px;          /* paragraphs (was 14px)              */
+    --tm-body-weight: 400;         /* 300 = light (old), 400 = regular   */
+    --tm-small-text: 12px;         /* labels, eyebrows, badges (was 10px)*/
+    --tm-heading-line-height: 1.18;/* space between heading lines (was 1)*/
+
+    /* Heading sizes on phones (rem: 1rem = 10px, theme multiplies x0.9) */
+    --tm-h1: 3.8rem;   /* ≈ 34px  hero titles, product titles            */
+    --tm-h2: 3.3rem;   /* ≈ 30px                                         */
+    --tm-h3: 2.9rem;   /* ≈ 26px  "Hear From Our Customers"              */
+    --tm-h4: 2.6rem;   /* ≈ 23px  "Find Your Fiber", "Shop by Color"     */
+    --tm-h5: 1.8rem;   /* ≈ 16px  card titles                            */
+    --tm-h6: 1.5rem;   /* ≈ 13.5px                                       */
+
+    /* Buttons */
+    --tm-button-text: 1.3;         /* x10px → 13px (was 0.95 → 9.5px)    */
+    --tm-button-spacing: 0.1em;    /* letter spacing (was 0.2em)         */
+    --tm-button-case: uppercase;   /* uppercase or none — theme mixed both */
+
+    /* Product page: how many size buttons per row */
+    --tm-size-columns: 2;
+    --tm-tap-size: 48px;           /* min height of anything tappable    */
+
+    /* Hero banner height (first big image) */
+    --tm-hero-height: 68svh;       /* 68% of the phone screen (was 304px)*/
+    --tm-hero-focus: center;       /* which part of the photo to keep:
+                                      e.g. "30% center" = keep left side */
+
+    /* Floating "back to top" arrow: none = hidden, flex = shown */
+    --tm-back-to-top: none;
+
+    /* Dark fade behind white text on images (0 = none, 0.6 = strong) */
+    --tm-image-shade: 0.45;
+
+    /* Heading font (iPhone keeps its own serif; others use Newsreader) */
+    --tm-heading-font: "Iowan Old Style", "New York", "Newsreader", Georgia, serif;
+  }
+
+  /* =================================================================
+     1. GLOBAL SIZES — feeds the new settings into the theme's variables
+     ================================================================= */
+  :root {
+    --container-gutter: var(--tm-side-padding);
+    --section-spacing-unit-size: var(--tm-section-spacing);
+    --font-button-scale: var(--tm-button-text);
+    --font-button-letter-spacing: var(--tm-button-spacing);
+    --font-body-weight: var(--tm-body-weight);
+    --font-heading-family: var(--tm-heading-font);
+    --h1-multiplier: var(--tm-h1);
+    --h2-multiplier: var(--tm-h2);
+    --h3-multiplier: var(--tm-h3);
+    --h4-multiplier: var(--tm-h4);
+    --h5-multiplier: var(--tm-h5);
+    --h6-multiplier: var(--tm-h6);
+    --line-height-h1: var(--tm-heading-line-height);
+    --line-height-h2: var(--tm-heading-line-height);
+    --line-height-h3: var(--tm-heading-line-height);
+    --line-height-h4: var(--tm-heading-line-height);
+    --product-card-option-button-size: 2.8rem; /* colour dots on cards */
+  }
+
+  body,
+  .rte,
+  .rte p,
+  .section-multitile__text,
+  .card-collection__text,
+  main p {
+    font-size: var(--tm-body-size);
+    line-height: 1.6;
+  }
+
+  /* Headings that wrap onto 2+ lines were touching (line-height 1.0) */
+  h1, h2, h3, h4, .h1, .h2, .h3, .h4,
+  .hero__heading, .section__heading {
+    line-height: var(--tm-heading-line-height);
+    text-wrap: balance;            /* evens out line lengths */
+  }
+
+  /* Section titles ("Everything for a Softer Night") were squeezed into
+     2/3 of the width, wrapping onto extra lines */
+  .section__head {
+    grid-column: 1 / -1;
+  }
+
+  /* Sections with a "View all" button: the theme puts title and button
+     side by side, which collides once the title is full width. Put the
+     button under the products, centred (Boll & Branch "Shop all" pattern). */
+  .container:has(> .section__foot) {
+    grid-template-areas:
+      "section-head section-head section-head"
+      "section-body section-body section-body"
+      "section-foot section-foot section-foot" !important;
+  }
+  .section__foot {
+    justify-self: center;
+    margin-top: 0.8rem;
+  }
+  /* "You may also like" had NO products on the live store (only a title and
+     a View all button). Hide it while it's empty; it comes back by itself
+     once related products are set up in Shopify (Search & Discovery app). */
+  .section--product-recommendations:not(:has(.swiper-slide, .product-card)) {
+    display: none;
+  }
+  .section__head--buttons {
+    justify-content: center;
+  }
+
+  /* -----------------------------------------------------------------
+     1b. ONE LOOK FOR THE WHOLE PAGE (learned from Bedsure / Boll & Branch:
+         both use one background tone, one title size, one alignment)
+     ----------------------------------------------------------------- */
+  :root,
+  .color-scheme-1,
+  .color-scheme-4,
+  .color-scheme-5feba9b2-8d8e-4d85-9187-2bdedbf6b16e {
+    --color-background: var(--tm-page-bg);
+    --gradient-background: rgb(var(--tm-page-bg));
+  }
+  body {
+    background-color: rgb(var(--tm-page-bg));
+  }
+  /* The header logo is a JPG with a white background, which showed as a
+     white box on the warm page colour. "multiply" drops the white and keeps
+     the dark lettering. (The see-through header uses a separate PNG.) */
+  .header__logo-image {
+    mix-blend-mode: multiply;
+  }
+  .header__logo {
+    z-index: auto !important;   /* its own layer stopped the blend working */
+  }
+  /* Brand-brown titles on light sections only (white text on photos stays white) */
+  :root,
+  .color-scheme-1,
+  .color-scheme-4,
+  .color-scheme-5,
+  .color-scheme-5feba9b2-8d8e-4d85-9187-2bdedbf6b16e {
+    --color-heading-text: var(--tm-heading-color);
+  }
+
+  /* Every section title: same size, same alignment.
+     Before: 19px left, 24px centred, 14px centred — mixed. */
+  .section__head-title {
+    flex: 1 1 100%;
+  }
+  .section__head,
+  .section__head-title,
+  .section__heading,
+  .holiday-colors__intro,
+  .section-blog-articles .section__head,
+  .section-blog-articles h2,
+  .section-page-banner__content,
+  .page-banner__title {
+    text-align: var(--tm-section-title-align) !important;
+  }
+  /* Cart page title, centred like every other page title */
+  .cart__title {
+    justify-content: center;
+    text-align: center;
+    width: 100%;
+  }
+  /* Page banner quote ("Great sleep starts with…") used only 2/3 of the
+     width and sat to the left */
+  .section-page-banner__content {
+    justify-content: center;
+  }
+  .page-banner__title {
+    width: 100%;
+    max-width: none !important;
+    margin-inline: auto;
+  }
+  /* Slider arrows next to titles pushed the titles off-centre; on phones
+     the cards swipe and the next one peeks in, so arrows aren't needed */
+  .section__head .swiper-buttons,
+  .fabric-comparison__buttons {
+    display: none !important;
+  }
+  .holiday-colors__intro {
+    margin-inline: auto;
+  }
+  .section__heading,
+  .section-blog-articles h2:not(.card-article__title) {
+    font-size: var(--tm-section-title-size) !important;
+  }
+  /* Small label above titles ("BESTSELLERS", "FIND THEIR SHADE") */
+  .section__head .text--label,
+  .holiday-colors__intro .text--label {
+    display: block;
+    margin-bottom: 0.6rem;
+  }
+
+  /* Carousel cards ("Sheet Sets", "Blankets"): text left-aligned and a
+     simple underlined "Shop Now" link instead of a box on every card —
+     calmer, and the photo stays the hero (Boll & Branch pattern). */
+  .section-carousel__content {
+    text-align: left !important;
+    align-items: flex-start !important;
+  }
+  .section-carousel__content .button--outlined {
+    --color-button-background: transparent;
+    --color-button-outline: transparent;
+    --color-button-text: rgb(var(--color-foreground));
+    min-height: 0;
+    padding: 0.8rem 0;
+    text-decoration: underline;
+    text-underline-offset: 0.4rem;
+  }
+
+  /* =================================================================
+     2. BUTTONS — readable text and a comfortable thumb target
+     ================================================================= */
+  /* Same capitalisation on every button (theme mixed "SHOP NOW",
+     "Shop Now" and "Shop The Look") */
+  .button,
+  .button.capitalize,
+  .button.uppercase {
+    text-transform: var(--tm-button-case) !important;
+  }
+
+  .button:not(.button--text):not(.back-to-top):not(.text-truncator__button) {
+    min-height: var(--tm-tap-size);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.4rem 2.8rem;
+  }
+
+  /* Text-style links ("Shop Now", "Shop Jacquard", "Read more") */
+  /* "Follow us" under the Instagram row was centred by being a block;
+     the taller-button rule above made it sit on the left edge. */
+  .button--smh {
+    display: flex !important;
+    width: fit-content;
+    margin-inline: auto;
+  }
+
+  .button--text,
+  .text-truncator__button {
+    font-size: 1.3rem;
+    letter-spacing: 0.08em;
+    padding-block: 1.2rem;         /* bigger tap area, same look */
+  }
+
+  /* Small labels: eyebrows, badges, "DISCOVER DEEPER REST." etc. */
+  .product-card__badge {
+    font-size: var(--tm-small-text) !important;   /* "BESTSELLERS" tag on photos */
+  }
+  .text--label,
+  .article-card__date,
+  .section__subheading,
+  .hero__subheading,
+  .section-full-width-banner__subheading,
+  .badge,
+  [class*="badge"] {
+    font-size: var(--tm-small-text);
+    letter-spacing: 0.12em;
+  }
+
+  /* =================================================================
+     3. ANNOUNCEMENT BAR — fit on two lines instead of three
+     ================================================================= */
+  .section-announcement-bar p {
+    font-size: 1.2rem;
+    letter-spacing: 0.04em;
+    line-height: 1.4;
+  }
+
+  /* =================================================================
+     4. HERO BANNER (top image) — taller, readable text
+     ================================================================= */
+  /* Only banners that have words on them get the taller box. Banners that
+     are just a photo (e.g. the top of the Sheets page) show the WHOLE photo,
+     uncropped. Video banners (e.g. the Blankets page) have words inside the
+     video, so they keep their own shape too. */
+  .section-hero-banner .hero__inner:has(.hero__content) .hero__media:not(:has(video)) {
+    aspect-ratio: auto !important;      /* theme locked it to a wide 16:9 */
+    min-height: var(--tm-hero-height);
+  }
+  .section-hero-banner .hero__inner:has(.hero__content) .hero__media:not(:has(video)) img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;                  /* fill the taller box, crop sides */
+    object-position: var(--tm-hero-focus, center);
+  }
+  .section-hero-banner .hero__media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom,
+      rgba(0,0,0, calc(var(--tm-image-shade) * 0.9)) 0%,
+      rgba(0,0,0, calc(var(--tm-image-shade) * 0.35)) 55%,
+      rgba(0,0,0, 0) 100%);
+    pointer-events: none;
+  }
+  .section-hero-banner .hero__content {
+    padding-inline: var(--tm-side-padding);
+    padding-top: 4.8rem;
+    gap: 1.2rem;
+  }
+  .section-hero-banner .hero__subheading {
+    letter-spacing: 0.1em;
+    line-height: 1.5;
+    max-width: 30ch;
+    margin-inline: auto;
+  }
+
+  /* =================================================================
+     5. VIDEO BANNER ("Beautiful Blankets") — pause button was sitting
+        on top of the words in the video. Move it to the corner.
+     ================================================================= */
+  .video-toggle__control {
+    inset: auto 12px 12px auto !important;
+    width: 44px !important;
+    height: 44px !important;
+    transform: none !important;
+  }
+  .video-toggle__icon-wrap {
+    transform: scale(0.75);
+    opacity: 0.85;
+  }
+
+  /* =================================================================
+     6. IMAGE TILES WITH TEXT ON TOP ("Jacquard Woven", "Hotel-Like
+        Comfort") — white text on light photos was hard to read
+     ================================================================= */
+  .section-multitile__block.has-overlay-text.has-media {
+    min-height: 32rem;
+  }
+  .section-multitile__block.has-overlay-text.has-media .section-multitile__media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top,
+      rgba(0,0,0, var(--tm-image-shade)) 0%,
+      rgba(0,0,0, calc(var(--tm-image-shade) * 0.4)) 60%,
+      rgba(0,0,0, 0.05) 100%);
+    pointer-events: none;
+  }
+  /* Full-width banners have centred text: darken only behind the words
+     so the pale photo doesn't turn grey */
+  .section-full-width-banner .media--overlay::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 85% 45% at 50% 52%,
+      rgba(0,0,0, var(--tm-image-shade)) 0%,
+      rgba(0,0,0, 0) 100%);
+    pointer-events: none;
+  }
+  /* The theme stacks its dark photo layer ABOVE the words and button
+     (layer 2 vs 1), so the text and the white button were seen through a
+     grey film. Lift the words and button above the shade so only the
+     photo is darkened. */
+  .section-full-width-banner__content,
+  .section-multitile__block.has-overlay-text.has-media .section-multitile__content,
+  .section-hero-banner .hero__content {
+    position: relative;
+    z-index: 3 !important;
+    text-shadow: 0 1px 14px rgba(0,0,0,0.35);
+  }
+  .section-full-width-banner__content .button,
+  .section-hero-banner .hero__content .button {
+    text-shadow: none;
+  }
+  .section-multitile__block.has-overlay-text.has-media .section-multitile__content {
+    justify-content: flex-end;
+    padding: 2.4rem 2rem;
+  }
+
+  /* =================================================================
+     7. SHOP BY COLOR — arrows covered the product photos
+     ================================================================= */
+  /* This custom section had its own fixed 38px top and bottom, so it
+     ignored the setting above. Now it follows it (4 × spacing). */
+  .holiday-colors {
+    padding-top: calc(var(--tm-section-spacing) * 4);
+    padding-bottom: calc(var(--tm-section-spacing) * 4);
+  }
+
+  /* -----------------------------------------------------------------
+     6b. TEXT-ONLY TILES ("Why it matters:" on the Sheets page).
+         Plain grey text on the page colour read like notes. Now a white
+         card with a brand-brown top edge, the title as a small label and
+         easier-to-read body text.
+     ----------------------------------------------------------------- */
+  .section-multitile__block:not(.has-media) .section-multitile__content {
+    background: #fff;
+    border-top: 3px solid rgb(var(--tm-heading-color));
+    padding: 2.8rem 2.4rem 3rem !important;
+    box-shadow: 0 1px 2px rgba(64, 33, 18, 0.06), 0 12px 28px -16px rgba(64, 33, 18, 0.28);
+    text-align: left !important;
+    align-items: flex-start !important;
+  }
+  .section-multitile__block:not(.has-media) .section-multitile__content h2 {
+    font-family: var(--font-body-family) !important;
+    font-size: 1.2rem !important;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgb(var(--color-filled-button)) !important;
+    margin-bottom: 1.4rem;
+  }
+  .section-multitile__block:not(.has-media) .section-multitile__text p {
+    font-size: 1.6rem;
+    line-height: 1.75;
+    color: rgb(var(--tm-heading-color));
+    opacity: 0.88;
+  }
+
+  /* -----------------------------------------------------------------
+     6c. COMPARISON CARDS ("By the Fiber", "By the Thread" on the Sheets
+         page and "Made To Match" on product pages).
+         Before: grey outline boxes with label/value squeezed into two
+         columns, so values broke awkwardly ("100% Supima / Cotton").
+         Now: white cards with a soft shadow, each detail stacked
+         (small label above, value below) so nothing breaks oddly.
+     ----------------------------------------------------------------- */
+  .fabric-comparison__card,
+  .meet-our-sheets-featured__card {
+    background: #fff !important;
+    border: 0 !important;
+    box-shadow: 0 1px 2px rgba(64, 33, 18, 0.06), 0 12px 28px -16px rgba(64, 33, 18, 0.28);
+    height: 100%;
+  }
+  .fabric-comparison__content,
+  .meet-our-sheets-featured__content {
+    padding: 2rem 1.8rem 2rem !important;
+    gap: 0 !important;
+  }
+  .fabric-comparison__title,
+  .meet-our-sheets-featured__title {
+    font-size: 2rem !important;
+    line-height: 1.2;
+    color: rgb(var(--tm-heading-color));
+  }
+  .fabric-comparison__subtitle,
+  .meet-our-sheets-featured__subtitle {
+    font-size: var(--tm-small-text) !important;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgb(var(--color-filled-button)) !important;
+    margin: 0.6rem 0 0 !important;
+    line-height: 1.5;
+  }
+  .fabric-comparison__divider,
+  .meet-our-sheets-featured__divider {
+    width: 3.2rem !important;
+    height: 2px !important;
+    background: rgb(var(--tm-heading-color)) !important;
+    border: 0 !important;
+    margin: 1.6rem 0 !important;
+    opacity: 0.5;
+  }
+  .fabric-comparison__specs,
+  .meet-our-sheets-featured__specs {
+    gap: 1.4rem !important;
+    margin-bottom: 2rem !important;
+  }
+  .fabric-comparison__spec-row,
+  .meet-our-sheets-featured__spec-row {
+    display: block !important;
+  }
+  .fabric-comparison__spec-row dt,
+  .meet-our-sheets-featured__spec-row dt {
+    display: block !important;
+    font-size: var(--tm-small-text) !important;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(var(--color-foreground), 0.7);
+    margin-bottom: 0.2rem;
+  }
+  .fabric-comparison__spec-row dd,
+  .meet-our-sheets-featured__spec-row dd {
+    display: block !important;
+    text-align: left !important;
+    margin: 0 !important;
+    font-size: 1.5rem !important;
+    line-height: 1.4;
+    color: rgb(var(--tm-heading-color));
+  }
+  .fabric-comparison__button,
+  .meet-our-sheets-featured__button {
+    margin-top: auto;
+  }
+  .fabric-comparison__slider,
+  .meet-our-sheets-featured__slider {
+    padding: 0.4rem 0.2rem 2rem !important;   /* room for the card shadow */
+  }
+  /* "Made To Match": descriptions are full sentences, so normal case;
+     the card for the product you're on gets the brand-brown top edge */
+  .meet-our-sheets-featured__subtitle {
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+    font-weight: 400 !important;
+    font-size: 1.4rem !important;
+    color: rgba(var(--color-foreground), 0.85) !important;
+  }
+  .meet-our-sheets-featured__card--highlight {
+    border-top: 3px solid rgb(var(--tm-heading-color)) !important;
+  }
+
+  /* Remaining 10–11px labels found by the layout check, raised to 12px */
+  .breadcrumbs,
+  .breadcrumbs__list,
+  .breadcrumbs a,
+  .breadcrumbs span,
+  .holiday-hero-badge,
+  .holiday-colors__eyebrow,
+  .holiday-colors__feature-copy small,
+  .holiday-colors__variant-name,
+  .card-article__read-more,
+  .footer__block-heading,
+  .text-truncator__button-text,
+  .text-truncator__button-text span,
+  .product-recommendations__swatch-label,
+  .product-recommendations__swatch-label span,
+  .select-input__label,
+  .jdgm-review-widget .jm-transparency-badge-list .jm-text,
+  .jdgm-review-widget .jm-pagination-controls__button .jm-text,
+  .jdgm-review-widget .jm-verified-buyer-badge__text,
+  .field__label,
+  .search__button--clear {
+    font-size: var(--tm-small-text) !important;
+  }
+  /* Price ranges on product cards: keep each price whole, so a line
+     break falls between the prices — not before a lonely "USD" */
+  .price__regular > span,
+  .price__sale > span,
+  .price__container > span {
+    white-space: nowrap;
+  }
+
+  /* The row already swipes with a finger and the next card peeks in
+     from the right, so the arrows only got in the way on phones. */
+  .holiday-colors__arrow {
+    display: none;
+  }
+  .holiday-colors__tab {
+    min-height: 44px;
+    font-size: 1.3rem;
+  }
+
+  /* =================================================================
+     8. PRODUCT CARDS (homepage, collections, "You may also like")
+     ================================================================= */
+  .card-product__title,
+  .card__title,
+  .card-information__text,
+  .product-card__title {
+    font-size: 1.5rem;
+    line-height: 1.35;
+  }
+
+  /* =================================================================
+     9. PRODUCT PAGE
+     ================================================================= */
+  /* Price on its own line; shipping note underneath (was squeezed
+     beside the price, and repeated again in a tooltip icon) */
+  .product__price {
+    flex-wrap: wrap;
+    row-gap: 0.4rem;
+  }
+  .product__price .price {
+    font-size: 2rem;
+    flex: 1 0 100%;
+  }
+  .product__price--info {
+    width: auto !important;
+    font-size: var(--tm-small-text);
+    letter-spacing: 0.04em;
+  }
+  .product__price .tooltip {
+    display: none;
+  }
+
+  /* Size buttons (King / Queen / Full) — were 28px tall, 10px text */
+  .product-form__input--button .product-option__label--circle {
+    min-height: 44px;
+    min-width: 64px;
+    padding: 0 1.4rem;
+    font-size: 1.4rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .product-form__input--button .product-option__label--circle span {
+    font-size: 1.4rem;
+  }
+
+  /* Colour swatches: a little bigger and easier to hit */
+  .product-option__label--image {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* "Features", "Wash Care" … accordion rows: taller tap area */
+  .accordion__button {
+    padding-block: 1.6rem;
+    font-size: 1.6rem;
+  }
+
+  /* Size buttons in an even grid (Boll & Branch pattern) instead of
+     a ragged row of different widths */
+  .product-form__input--button:has(.product-option__label--circle) {
+    display: grid;
+    grid-template-columns: repeat(var(--tm-size-columns), minmax(0, 1fr));
+    gap: 0.8rem;
+  }
+  .product-form__input--button .product-option__label--circle {
+    width: 100%;
+    margin: 0;
+  }
+
+  /* Add to Cart is the main button. Theme had it as the weaker outlined
+     button, a quantity box under it, then a filled "Buy Now".
+     Now: [ qty ][ ADD TO CART ]  and "Buy Now" underneath as secondary. */
+  .product-form__buttons {
+    grid-template-columns: 11rem minmax(0, 1fr) !important;
+  }
+  .product-form__buttons > .product-form__quantity {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .product-form__buttons > .product-form__submit {
+    grid-column: 2;
+    grid-row: 1;
+    --color-button-text: rgb(var(--color-filled-button-text));
+    --color-button-background: rgb(var(--color-filled-button));
+    --color-button-outline: rgb(var(--color-filled-button));
+  }
+  .product-form__buttons > .product-form__buy-now {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    --color-button-text: rgb(var(--color-outlined-button-text));
+    --color-button-background: transparent;
+    --color-button-outline: rgb(var(--color-outlined-button-text));
+  }
+
+  /* Sticky bar at the bottom: one slim row — price left, Add to Cart
+     right (was 108px tall with two buttons covering the page) */
+  .sticky-atc__inner {
+    flex-direction: row !important;
+    align-items: center;
+    gap: 1.2rem;
+  }
+  .sticky-atc__info {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .sticky-atc__options {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .sticky-atc__actions {
+    flex: 0 0 auto;
+  }
+  .sticky-atc__buy-now-button {
+    display: none !important;
+  }
+  .sticky-atc .button {
+    min-height: 46px;
+    min-width: 15rem;
+  }
+
+  /* =================================================================
+     9b. CUSTOMER REVIEWS (Judge.me app) — it sat against the screen edge
+         with no margin, used the app's mustard button and Arial tabs.
+         Now it lines up and looks like the rest of the page.
+     ================================================================= */
+  .jdgm-review-widget {
+    padding-inline: var(--tm-side-padding) !important;
+    box-sizing: border-box;
+    font-family: var(--font-body-family) !important;
+  }
+  .jdgm-review-widget button,
+  .jdgm-review-widget .jdgm-tab {
+    font-family: var(--font-body-family) !important;
+  }
+  /* Title block centred, like every other section title */
+  .jdgm-review-widget .jm-review-widget__header .jm-cluster:not(.jm-filters):not(.jm-filters__buttons) {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.2rem;
+  }
+  .jdgm-review-widget .jm-review-widget-minimal-header__title {
+    font-family: var(--font-heading-family) !important;
+    font-size: var(--tm-section-title-size) !important;
+    color: rgb(var(--tm-heading-color)) !important;
+    line-height: var(--tm-heading-line-height);
+  }
+  /* "Write a review": brand button instead of the app's mustard yellow */
+  .jdgm-review-widget .jm-button--primary {
+    background: transparent !important;
+    color: rgb(var(--color-filled-button)) !important;
+    border: 1px solid rgb(var(--color-filled-button)) !important;
+    border-radius: 0 !important;
+    min-height: var(--tm-tap-size);
+    padding: 0 2.4rem !important;
+    font-size: 1.3rem !important;
+    letter-spacing: var(--tm-button-spacing);
+    text-transform: var(--tm-button-case);
+  }
+
+  /* =================================================================
+     10. BACK-TO-TOP BUTTON — it floated over product names and prices.
+         Hidden on phones by default; to bring it back, change
+         --tm-back-to-top in YOUR SETTINGS from "none" to "flex".
+     ================================================================= */
+  .back-to-top {
+    display: var(--tm-back-to-top) !important;
+    width: 40px !important;
+    height: 40px !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    right: 12px !important;
+    bottom: 16px !important;
+    opacity: 0.85;
+  }
+  .has-sticky-atc .back-to-top {
+    bottom: 124px !important;
+  }
+
+  /* =================================================================
+     11. FOOTER — grey links on dark brown were too faint
+     ================================================================= */
+  .footer .footer__links a,
+  .footer .footer__links-mobile-item-dropdown a,
+  .footer .rte,
+  .footer p {
+    /* theme used 50% see-through text (≈3:1 contrast); 85% ≈ 9:1 */
+    color: rgba(var(--color-foreground), 0.85) !important;
+  }
+  .footer__links-mobile-item-dropdown a {
+    display: inline-block;
+    padding-block: 0.8rem;         /* links were close together */
+    font-size: 1.5rem;
+  }
+
+  /* =================================================================
+     12. FORMS — 16px stops iPhones zooming in when you tap a field
+     ================================================================= */
+  input,
+  select,
+  textarea,
+  .field__input {
+    font-size: 16px !important;
+  }
+
+  /* =================================================================
+     13. NEWSLETTER POP-UP — keep it compact on phones
+     ================================================================= */
+  .newsletter-popup__wrapper {
+    max-height: 60svh;
+    overflow-y: auto;
+  }
+  .newsletter-popup__media {
+    display: none;
+  }
+}

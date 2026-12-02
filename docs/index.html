@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Threadmill · New phone design preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --brown: #402112;
+    --brown-2: #5a3624;
+    --cream: #f8f6f1;
+    --sand: #ece6dc;
+    --ink: #2b1a10;
+    --muted: #7a6a5e;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: Inter, system-ui, sans-serif;
+    background: var(--sand);
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+  }
+  header {
+    background: var(--brown);
+    color: var(--cream);
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .brand { margin-right: auto; line-height: 1.15; }
+  .brand b { font-family: Newsreader, Georgia, serif; font-weight: 500; font-size: 22px; display: block; }
+  .brand span { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; opacity: .75; }
+  select, .seg button {
+    font: 500 13px Inter, sans-serif;
+    border: 0;
+    border-radius: 6px;
+    height: 38px;
+    cursor: pointer;
+  }
+  select { padding: 0 12px; background: var(--cream); color: var(--ink); max-width: 240px; }
+  .seg { display: flex; background: var(--brown-2); border-radius: 8px; padding: 3px; }
+  .seg button {
+    background: transparent; color: var(--cream); padding: 0 14px;
+    letter-spacing: .08em; text-transform: uppercase; font-size: 12px; font-weight: 600;
+  }
+  .seg button[aria-pressed="true"] { background: var(--cream); color: var(--brown); }
+  main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 48px;
+    padding: 32px 16px 16px;
+    overflow: auto;
+  }
+  figure { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  figcaption {
+    font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
+  }
+  .phone {
+    width: 414px;             /* 390px screen + 12px bezel each side */
+    height: min(868px, calc(100vh - 190px));
+    min-height: 560px;
+    padding: 12px;
+    background: #1d1410;
+    border-radius: 48px;
+    box-shadow: 0 30px 60px -30px rgba(64,33,18,.55), 0 2px 6px rgba(0,0,0,.15);
+  }
+  .phone iframe {
+    width: 390px; height: 100%;
+    border: 0; border-radius: 36px; background: #fff; display: block;
+  }
+  footer {
+    text-align: center; font-size: 13px; color: var(--muted); padding: 4px 16px 18px; line-height: 1.6;
+  }
+  footer a { color: var(--brown); }
+  .hide { display: none !important; }
+
+  /* On a phone: no fake phone, just the site full-screen under a slim bar */
+  @media (max-width: 749px) {
+    header { padding: 10px 12px; gap: 8px; }
+    .brand span, #sideBtn, footer { display: none; }
+    .brand b { font-size: 18px; }
+    select { max-width: 46vw; height: 34px; }
+    .seg button { height: 34px; padding: 0 10px; }
+    main { padding: 0; gap: 0; }
+    figure { flex: 1; height: 100%; gap: 0; }
+    figcaption { display: none; }
+    .phone { width: 100%; height: 100%; min-height: 0; padding: 0; border-radius: 0; box-shadow: none; }
+    .phone iframe { width: 100%; border-radius: 0; }
+    #before.on-phone-hidden { display: none; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><b>Threadmill</b><span>New phone design · preview</span></div>
+  <select id="page" aria-label="Page"></select>
+  <div class="seg" role="group" aria-label="Version">
+    <button id="beforeBtn" aria-pressed="false">Before</button>
+    <button id="afterBtn" aria-pressed="true">After</button>
+    <button id="sideBtn" aria-pressed="false">Side by side</button>
+  </div>
+</header>
+
+<main>
+  <figure id="before" class="hide">
+    <figcaption>Before · live store today</figcaption>
+    <div class="phone"><iframe id="fBefore" title="Before"></iframe></div>
+  </figure>
+  <figure id="after">
+    <figcaption>After · new phone design</figcaption>
+    <div class="phone"><iframe id="fAfter" title="After"></iframe></div>
+  </figure>
+</main>
+
+<footer>
+  A working copy of threadmillhomelinen.com with the new phone design applied. Scroll, tap and browse inside the phone.<br>
+  Copied from the live store on 2 Dec 2026. Buying, cart and search go to the real store. Nothing on the live site has changed.
+</footer>
+
+<script src="pages.js"></script>
+<script>
+  const pages = window.TM_PAGES || [];
+  const sel = document.getElementById('page');
+  const fA = document.getElementById('fAfter'), fB = document.getElementById('fBefore');
+  const figA = document.getElementById('after'), figB = document.getElementById('before');
+  const btn = { before: beforeBtn, after: afterBtn, side: sideBtn };
+  const params = new URLSearchParams(location.search);
+  let mode = params.get('mode') || 'after';
+  if (matchMedia('(max-width: 749px)').matches && mode === 'side') mode = 'after';
+
+  pages.forEach((p, i) => sel.add(new Option(p.label, i)));
+  const startIdx = Math.max(0, pages.findIndex(p => p.label === params.get('page')));
+  sel.value = startIdx;
+
+  function load() {
+    const url = pages[sel.value].url;
+    if (mode === 'before') {
+      fA.src = url + '?v=before';
+    } else {
+      fA.src = url;
+      if (mode === 'side') fB.src = url + '?v=before';
+    }
+  }
+  function setMode(m) {
+    mode = m;
+    Object.entries(btn).forEach(([k, b]) => b.setAttribute('aria-pressed', k === m));
+    figB.classList.toggle('hide', m !== 'side');
+    figA.querySelector('figcaption').textContent =
+      m === 'before' ? 'Before · live store today' : 'After · new phone design';
+    load();
+  }
+  btn.before.onclick = () => setMode('before');
+  btn.after.onclick = () => setMode('after');
+  btn.side.onclick = () => setMode('side');
+  sel.onchange = load;
+  setMode(mode);
+</script>
+</body>
+</html>
