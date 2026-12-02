@@ -807,4 +807,492 @@
   .newsletter-popup__media {
     display: none;
   }
+
+  /* =================================================================
+     14. BOLL & BRANCH LAYOUT SYSTEM
+     -----------------------------------------------------------------
+     Sizes, placement and scrolling copied from bollandbranch.com as
+     measured on an iPhone (390px wide) in Dec 2026.
+     Threadmill's own photographs, fonts and colours are untouched —
+     only the geometry changes.
+
+     Their system in one paragraph: a 16px gutter edge to edge, square
+     corners and hairline borders everywhere, serif for titles and sans
+     for anything you tap or read as data, text left-aligned on product
+     pages and centred on content sections, generous and *even* vertical
+     rhythm, images that run full-bleed, and every horizontal row of
+     cards scroll-snaps with the next card peeking in and a thin
+     progress bar underneath.
+     ================================================================= */
+  :root {
+    --bb-gutter: 16px;          /* page edge → content                  */
+    --bb-rhythm: 48px;          /* space between page sections          */
+    --bb-group: 28px;           /* space between groups inside a block  */
+    --bb-hair: rgba(64, 33, 18, 0.18);   /* 1px border colour           */
+    --bb-hair-strong: rgba(64, 33, 18, 0.55);
+    --bb-muted: rgba(64, 33, 18, 0.62);  /* secondary text              */
+    --bb-peek: 78%;             /* carousel card width → next one peeks */
+    --bb-tap: 44px;             /* minimum tap target                   */
+  }
+
+  /* -----------------------------------------------------------------
+     14.1 Global — gutter, square corners, body type
+     B&B use 16px (the theme was on 20px) and no rounded corners at all
+     except the two pill buttons that float over photographs.
+     ----------------------------------------------------------------- */
+  :root {
+    --tm-side-padding: var(--bb-gutter);
+    --container-gutter: var(--bb-gutter);
+  }
+
+  .button,
+  .card,
+  .card-product,
+  .product-option__label,
+  .field__input,
+  input,
+  select,
+  textarea,
+  .accordion,
+  .quantity-selector,
+  .product-form__quantity {
+    border-radius: 0 !important;
+  }
+
+  body,
+  .rte,
+  .rte p,
+  main p {
+    font-size: 16px;
+    line-height: 1.55;
+  }
+
+  /* -----------------------------------------------------------------
+     14.2 Header — one sticky unit
+     On B&B the announcement bar and the logo bar scroll away together
+     as a single 108px block, and nothing above the fold moves
+     independently. Threadmill had the announcement bar scrolling off
+     while the logo bar stuck on its own.
+     ----------------------------------------------------------------- */
+  .shopify-section-group-header-group {
+    position: sticky;
+    top: 0;
+    z-index: 35;
+  }
+  .section-announcement-bar {
+    position: relative;
+    z-index: 36;
+  }
+  .announcement-bar__message,
+  .announcement-bar p {
+    font-size: 13px;
+    line-height: 1.25;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  /* -----------------------------------------------------------------
+     14.3 Hero — full height, centred, buttons that hug their text
+     B&B give the first screen the whole viewport under the header, set
+     the headline very large and centred, and stack the calls to action
+     as separate auto-width buttons rather than one full-width bar.
+     ----------------------------------------------------------------- */
+  .section-hero-banner .hero,
+  .section-hero-banner .banner {
+    min-height: calc(100svh - 108px);
+  }
+  .section-hero-banner .hero__title,
+  .section-hero-banner h1,
+  .section-hero-banner h2 {
+    font-size: 52px;
+    line-height: 1.04;
+    letter-spacing: -0.01em;
+    text-align: center;
+  }
+  .section-hero-banner .hero__subheading,
+  .section-hero-banner .hero__text,
+  .section-hero-banner .rte p {
+    font-size: 16px;
+    line-height: 1.45;
+    text-align: center;
+  }
+  .section-hero-banner .button,
+  .section-full-width-banner .button {
+    display: inline-flex;
+    width: auto;
+    min-width: 0;
+    padding-inline: 26px;
+    min-height: 52px;
+  }
+  .section-hero-banner .hero__buttons,
+  .section-hero-banner .banner__buttons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  /* -----------------------------------------------------------------
+     14.4 Section rhythm — the same gap everywhere
+     B&B's sections sit on an even vertical beat instead of each one
+     carrying its own padding from the theme editor. Titles are centred
+     serif at 31px with the eyebrow label above them.
+     ----------------------------------------------------------------- */
+  .shopify-section > .section,
+  .shopify-section > .section-container,
+  .section-carousel,
+  .section--featured-products,
+  .section-multitile,
+  .section-meet-our-sheets {
+    padding-block: var(--bb-rhythm);
+  }
+  .section-full-width-banner,
+  .section-hero-banner {
+    padding-block: 0;
+  }
+  .section__heading,
+  .section-header h2,
+  .section-header .h2,
+  .section-carousel h2,
+  .section--featured-products h2 {
+    font-size: 31px;
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  .section-header__eyebrow,
+  .section__eyebrow,
+  .section-header .caption,
+  .text--label,
+  .text--label.rte {
+    font-size: 12px !important;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    color: var(--bb-muted);
+    line-height: 1.5;
+  }
+
+  /* -----------------------------------------------------------------
+     14.5 Horizontal rows — snap, peek, and a progress bar
+     This is the most recognisable B&B behaviour. A row of cards is a
+     real scroller: it snaps card to card, the next card is deliberately
+     visible at the right edge so you know to swipe, the first card
+     lines up with the page gutter, and a thin bar underneath shows how
+     far along you are. A swipe never triggers the browser's back
+     gesture.
+     ----------------------------------------------------------------- */
+  .holiday-colors__products,
+  .holiday-colors__tabs,
+  .carousel__slider,
+  .section-carousel .scroll-area,
+  .product-recommendations__slider,
+  [class*="__slider"],
+  .jm-media-grid__container {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: var(--bb-gutter);
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 14px;
+  }
+  .holiday-colors__products > *,
+  .carousel__slider > *,
+  .product-recommendations__slider > *,
+  [class*="__slider"] > * {
+    scroll-snap-align: start;
+    flex: 0 0 var(--bb-peek);
+  }
+  /* the progress bar: B&B show the scrollbar rather than dots */
+  .holiday-colors__products::-webkit-scrollbar,
+  .carousel__slider::-webkit-scrollbar,
+  .product-recommendations__slider::-webkit-scrollbar,
+  [class*="__slider"]::-webkit-scrollbar {
+    height: 2px;
+    -webkit-appearance: none;
+    display: block;
+  }
+  .holiday-colors__products::-webkit-scrollbar-track,
+  .carousel__slider::-webkit-scrollbar-track,
+  .product-recommendations__slider::-webkit-scrollbar-track,
+  [class*="__slider"]::-webkit-scrollbar-track {
+    background: var(--bb-hair);
+  }
+  .holiday-colors__products::-webkit-scrollbar-thumb,
+  .carousel__slider::-webkit-scrollbar-thumb,
+  .product-recommendations__slider::-webkit-scrollbar-thumb,
+  [class*="__slider"]::-webkit-scrollbar-thumb {
+    background: var(--bb-hair-strong);
+  }
+
+  /* -----------------------------------------------------------------
+     14.6 Buttons — filled primary, outlined secondary, pill on photos
+     B&B never use a rounded rectangle. Secondary buttons ("SHOP ALL")
+     are outlined, centred and only as wide as their label. The only
+     rounded things are the two pills that sit on top of an image.
+     ----------------------------------------------------------------- */
+  .button {
+    min-height: 52px;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .button--secondary,
+  .button--outline,
+  .section-carousel .button,
+  .section--featured-products .button {
+    display: inline-flex;
+    width: auto;
+    padding-inline: 28px;
+    background: transparent;
+    border: 1px solid var(--bb-hair-strong);
+  }
+  .section-carousel .section__footer,
+  .section--featured-products .section__footer,
+  .section-header__link-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 24px;
+  }
+  /* pills that float over a photograph */
+  .product-gallery__view-in-space,
+  .media__badge,
+  .product-gallery .button--pill {
+    border-radius: 999px !important;
+    min-height: 42px;
+    background: #fff;
+    padding-inline: 20px;
+  }
+
+  /* -----------------------------------------------------------------
+     14.7 Product page — the buy box
+     B&B keep this deliberately quiet: a full-bleed gallery, then a
+     small 22px serif title, the price under it on its own line, a
+     meta row of stars, and the description in serif. Everything is
+     left-aligned to the gutter with an even 28px gap between groups.
+     ----------------------------------------------------------------- */
+  /* The theme already runs the gallery edge to edge at the B&B ratio
+     (390x332 vs their 390x319), so it needs no resizing — only the
+     pagination below it is restyled. */
+  .swiper--product-gallery img {
+    object-fit: cover;
+  }
+  /* gallery pagination as a progress bar, not dots */
+  .swiper--product-gallery .swiper-pagination {
+    display: flex;
+    gap: 0;
+    inset: auto 0 0 0;
+    height: 3px;
+    background: var(--bb-hair);
+  }
+  .swiper--product-gallery .swiper-pagination-bullet {
+    flex: 1 1 auto;
+    height: 3px;
+    margin: 0;
+    border-radius: 0;
+    opacity: 1;
+    background: transparent;
+  }
+  .swiper--product-gallery .swiper-pagination-bullet-active {
+    background: var(--bb-hair-strong);
+  }
+
+  .product__title,
+  .product__title--size-small {
+    font-size: 22px !important;
+    line-height: 1.27 !important;
+    letter-spacing: 0.01em;
+    text-align: left;
+    margin-bottom: 14px;
+  }
+  .product__price .price {
+    font-size: 20px;
+    line-height: 1.2;
+  }
+  .product__block {
+    margin-block: 0 var(--bb-group);
+  }
+  .product__description,
+  .product__description .rte p {
+    font-size: 17px;
+    line-height: 1.5;
+  }
+
+  /* option labels: "Size: Twin" — name dark, chosen value grey */
+  .product-option__name,
+  .variant-picker__option-name {
+    font-size: 16px;
+    letter-spacing: 0;
+    text-transform: none;
+    margin-bottom: 12px;
+  }
+  .product-option__name .product-option__value,
+  .variant-picker__option-value {
+    color: var(--bb-muted);
+  }
+
+  /* size buttons: 3 across, hairline border, square, selected = 2px */
+  :root {
+    --tm-size-columns: 3;
+  }
+  .product-form__input--button:has(.product-option__label--circle) {
+    gap: 12px;
+  }
+  .product-form__input--button .product-option__label--circle {
+    min-height: 40px;
+    font-size: 15px;
+    letter-spacing: 0;
+    text-transform: none;
+    border: 1px solid var(--bb-hair);
+  }
+  .product-form__input--button input:checked + .product-option__label--circle,
+  .product-option__label--circle[aria-checked="true"] {
+    border: 2px solid rgb(var(--tm-heading-color));
+    background: #fff;
+  }
+
+  /* colour swatches: 34px squares in an even row */
+  .product-option__label--image {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    min-height: 34px;
+    border: 1px solid var(--bb-hair);
+  }
+  .product-form__input--swatch,
+  .product-form__input--image {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  /* quantity + add to cart share one row, same height */
+  .product-form__buttons {
+    grid-template-columns: 124px minmax(0, 1fr) !important;
+    gap: 12px;
+  }
+  .product-form__buttons > .product-form__quantity,
+  .product-form__buttons > .product-form__submit {
+    min-height: 52px;
+  }
+  .product-form__quantity,
+  .quantity-selector {
+    border: 1px solid var(--bb-hair);
+  }
+
+  /* accordions separated by hairlines, nothing else */
+  .accordion {
+    border-top: 1px solid var(--bb-hair);
+    border-bottom: none;
+  }
+  .accordion:last-of-type {
+    border-bottom: 1px solid var(--bb-hair);
+  }
+  .accordion__button {
+    font-size: 16px !important;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  /* -----------------------------------------------------------------
+     14.8 The bar that follows you up the page
+     B&B's is 82px tall, sits above everything, and holds one action.
+     ----------------------------------------------------------------- */
+  .sticky-atc {
+    z-index: 450;
+  }
+  .sticky-atc__inner {
+    min-height: 82px;
+    padding-inline: var(--bb-gutter);
+    border-top: 1px solid var(--bb-hair);
+  }
+  .sticky-atc .button {
+    min-height: 52px;
+  }
+
+  /* -----------------------------------------------------------------
+     14.9 Collections — two across, hairline grid, sticky filter bar
+     B&B stick the filter/sort row directly under the header so it is
+     always reachable while you scroll a long grid.
+     ----------------------------------------------------------------- */
+  .collection__filters,
+  .facets,
+  .collection-toolbar {
+    position: sticky;
+    top: 108px;
+    z-index: 25;
+    min-height: 44px;
+    background: rgb(var(--tm-page-bg));
+    border-bottom: 1px solid var(--bb-hair);
+  }
+  .product-list,
+  .collection__products {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 12px;
+  }
+  .card-product__title,
+  .card__title {
+    font-size: 15px;
+    line-height: 1.3;
+    text-align: left;
+  }
+  .card-product .price,
+  .card__price {
+    font-size: 14px;
+    text-align: left;
+    color: var(--bb-muted);
+  }
+
+  /* -----------------------------------------------------------------
+     14.10 Editorial pages — about, journal, bedding
+     One measure, left-aligned, the same rhythm as everything else.
+     ----------------------------------------------------------------- */
+  .template-page main .rte,
+  .template-article main .rte,
+  .article__content {
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  .template-page main h2,
+  .template-article main h2,
+  .article__title {
+    font-size: 28px;
+    line-height: 1.15;
+    margin-block: var(--bb-rhythm) 16px;
+  }
+
+  /* -----------------------------------------------------------------
+     14.11 Cart
+     ----------------------------------------------------------------- */
+  .cart__title,
+  .cart-drawer__title {
+    font-size: 28px;
+  }
+  .cart-item__name {
+    font-size: 16px;
+    line-height: 1.3;
+  }
+  .cart__checkout-button,
+  .cart__ctas .button {
+    min-height: 56px;
+  }
+
+  /* -----------------------------------------------------------------
+     14.12 Footer — quiet, hairline-separated
+     ----------------------------------------------------------------- */
+  .footer__block-title,
+  .footer-block__heading {
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .footer__block,
+  .footer-block {
+    border-top: 1px solid var(--bb-hair);
+    padding-block: 18px;
+  }
 }
