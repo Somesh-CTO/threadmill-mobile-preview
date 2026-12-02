@@ -34,7 +34,7 @@ PAGES = [
     ("/collections/400-tc", None),
     ("/products/threadmill-luxury-supima-cotton-sheets-1200-thread-count-soft-100-cotton-4-pc-bed-sheets-set-king-size-5-star-hotel-quality-with-elasticized-deep-pocket", "Product: 1200 TC Supima sheets"),
     ("/products/threadmill-coverlet", "Product: Coverlet"),
-    ("/products/threadmill-800-tc-cotton-sheets", None),
+    ("/products/threadmill-800-tc-cotton-sheets", "Product: 800 TC sateen sheets"),
     ("/products/threadmill-100-cotton-blankets", "Product: Cotton blanket"),
     ("/products/threadmill-1000-thread-count-supima-cotton-sheets", None),
     ("/products/threadmill-button-waffle-parent", None),
